@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -95,17 +96,15 @@
   const vypisPocet = document.querySelector('#lajk-pocet');
   const sprava = document.querySelector('#lajk-sprava');
 
-  
   let pocetLajkov = 0;
 
   tlacidlo.addEventListener('click', () => {
     pocetLajkov = pocetLajkov + 1;
     vypisPocet.textContent = pocetLajkov;
 
-   
     if (pocetLajkov >= 10) {
       sprava.textContent = 'Úžasné! Fredy dostal kopec lajkov a má obrovskú radosť! 🦜🎉';
-      document.body.style.backgroundColor = 'rgba(255, 105, 180, 0.6)'; // Zmeniť farbu stránky pri 10. lajku
+      document.body.style.backgroundColor = 'rgba(255, 105, 180, 0.6)';
     } else if (pocetLajkov >= 5) {
       sprava.textContent = 'Fredy sa usmieva!';
     } else {
@@ -114,54 +113,59 @@
   });
 </script>
 
-</body>
-</html>
+
 <h1>Hádaj kolko mam semiacok</h1>
 <p>semiacok mam od 1 do 50.</p>
-<input id="pole" type="number">
-<button id="tlacidlo">Skús</button>
+<input id="pole" type="number" min="1" max="50">
+<button id="tlacitko">Skús</button>
 
-<p id="sprava"></p>
+<p id="spravy"></p>
 <p>Pokusy: <span id="pokusy">0</span></p>
 
 <script>
   const pole = document.querySelector('#pole');
-  const tlacidlo = document.querySelector('#tlacidlo');
-  const sprava = document.querySelector('#sprava');
+  const tlacitko = document.querySelector('#tlacitko');
+  const spravy = document.querySelector('#spravy');
   const vypis = document.querySelector('#pokusy');
 
   const tajne = Math.floor(Math.random() * 50) + 1;
   let pokusy = 0;
 
-  tlacidlo.addEventListener('click', () => {
+  tlacitko.addEventListener('click', () => {
     const tip = Number(pole.value);
+
+    if (pole.value === '' || tip < 1 || tip > 50) {
+      spravy.textContent = 'Zadaj číslo od 1 do 50!';
+      return;
+    }
+
     pokusy = pokusy + 1;
     vypis.textContent = pokusy;
 
     if (tip === tajne) {
-      sprava.textContent = 'Trefa!';
-      tlacidlo.disabled = true;
+      spravy.textContent = 'Trefa!';
+      tlacitko.disabled = true;
     } else if (tip < tajne) {
-      sprava.textContent = 'Viac.';
+      spravy.textContent = 'Viac.';
     } else {
-      sprava.textContent = 'Menej.';
+      spravy.textContent = 'Menej.';
     }
   });
 </script>
+
 <style>
   #pole,
-  #tlacidlo {
+  #tlacitko {
     font-size: 24px;
     padding: 12px 20px;
   }
   #pole {
     width: 5em;
   }
-  #tlacidlo {
-    /* mobil pri ťukaní nezväčšuje */
+  #tlacitko {
     touch-action: manipulation;
   }
-  #sprava {
+  #spravy {
     font-size: 32px;
     font-weight: bold;
   }
@@ -169,3 +173,6 @@
     background-color: #ff1eda;
   }
 </style>
+
+</body>
+</html>

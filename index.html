@@ -19,7 +19,7 @@
         h2 {
             color: rgb(255, 145, 0);
         }
-        /* Štýl pre lajkovacie tlačidlo a správu */
+       
         #lajk-tlacidlo {
             font-size: 24px;
             padding: 15px 30px;
@@ -84,7 +84,7 @@
   <img src="https://cloud-4.edupage.org/cloud?z%3A6SzR75VgI4wS7bxeDi6LGXQOWW81sKk%2FxqFIZg7tmrcAgZXU2djR5yIQ3qMebdem3%2F%2FKPC2n97tk%2Fe%2BDeHcjkg%3D%3D" 
      alt="Toto je Fredy" width="600" height="200">
 
-<!-- INTERAKTÍVNA ČASŤ – LAJKOVAČKA PRE FREDYHO -->
+
 <h2>Daj Fredymu srdiečko ❤️</h2>
 <button id="lajk-tlacidlo">Páči sa mi to ❤️</button>
 <p>Počet lajkov: <span id="lajk-pocet">0</span></p>
@@ -95,14 +95,14 @@
   const vypisPocet = document.querySelector('#lajk-pocet');
   const sprava = document.querySelector('#lajk-sprava');
 
-  // Premenná, ktorá počítava kliknutia
+  
   let pocetLajkov = 0;
 
   tlacidlo.addEventListener('click', () => {
     pocetLajkov = pocetLajkov + 1;
     vypisPocet.textContent = pocetLajkov;
 
-    // Podmienka if pre rozhodovanie podľa počtu lajkov
+   
     if (pocetLajkov >= 10) {
       sprava.textContent = 'Úžasné! Fredy dostal kopec lajkov a má obrovskú radosť! 🦜🎉';
       document.body.style.backgroundColor = 'rgba(255, 105, 180, 0.6)'; // Zmeniť farbu stránky pri 10. lajku
@@ -116,3 +116,56 @@
 
 </body>
 </html>
+<h1>Hádaj číslo</h1>
+<p>Myslím si číslo od 1 do 100.</p>
+<input id="pole" type="number">
+<button id="tlacidlo">Skús</button>
+
+<p id="sprava"></p>
+<p>Pokusy: <span id="pokusy">0</span></p>
+
+<script>
+  const pole = document.querySelector('#pole');
+  const tlacidlo = document.querySelector('#tlacidlo');
+  const sprava = document.querySelector('#sprava');
+  const vypis = document.querySelector('#pokusy');
+
+  const tajne = Math.floor(Math.random() * 100) + 1;
+  let pokusy = 0;
+
+  tlacidlo.addEventListener('click', () => {
+    const tip = Number(pole.value);
+    pokusy = pokusy + 1;
+    vypis.textContent = pokusy;
+
+    if (tip === tajne) {
+      sprava.textContent = 'Trefa!';
+      tlacidlo.disabled = true;
+    } else if (tip < tajne) {
+      sprava.textContent = 'Viac.';
+    } else {
+      sprava.textContent = 'Menej.';
+    }
+  });
+</script>
+<style>
+  #pole,
+  #tlacidlo {
+    font-size: 24px;
+    padding: 12px 20px;
+  }
+  #pole {
+    width: 5em;
+  }
+  #tlacidlo {
+    /* mobil pri ťukaní nezväčšuje */
+    touch-action: manipulation;
+  }
+  #sprava {
+    font-size: 32px;
+    font-weight: bold;
+  }
+  .vyhra {
+    background-color: #ff6f1e;
+  }
+</style>

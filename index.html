@@ -116,8 +116,8 @@
 
 </body>
 </html>
-<h1>Hádaj číslo</h1>
-<p>Myslím si číslo od 1 do 100.</p>
+<h1>Hádaj kolko mam semiacok</h1>
+<p>semiacok mam od 1 do 50.</p>
 <input id="pole" type="number">
 <button id="tlacidlo">Skús</button>
 
@@ -130,7 +130,7 @@
   const sprava = document.querySelector('#sprava');
   const vypis = document.querySelector('#pokusy');
 
-  const tajne = Math.floor(Math.random() * 100) + 1;
+  const tajne = Math.floor(Math.random() * 50) + 1;
   let pokusy = 0;
 
   tlacidlo.addEventListener('click', () => {
@@ -166,6 +166,6 @@
     font-weight: bold;
   }
   .vyhra {
-    background-color: #ff6f1e;
+    background-color: #ff1eda;
   }
 </style>
